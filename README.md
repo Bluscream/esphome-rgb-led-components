@@ -31,42 +31,42 @@ The component follows a strict priority system (highest to lowest):
 | 2 | **User Control** | 🎨 Custom | User-defined | Manual user control |
 | 1 | **OK** | 🟢 Green | Solid | Everything normal |
 
-## � Quick Start
+## 📋 Available Components
 
-### 1. Add to your ESPHome configuration
+### 1. RGB Status LED (Full Version)
+**Component Name:** `rgb_status_led`
 
-```yaml
-# Add the external component
-external_components:
-  - source: github://Bluscream/esphome-rgb-status-led@main
+A powerful event-driven component with comprehensive status indication:
+- **11 Status States**: Error, Warning, Boot, WiFi, API, OTA, etc.
+- **Multiple Effects**: None (solid), Blink, Pulse
+- **Event-Driven Configuration**: Declarative YAML setup
+- **Full Customization**: Per-event colors, brightness, effects
+- **Priority Management**: Intelligent status vs user control
 
-# Configure the RGB Status LED
-light:
-  - platform: rgb_status_led
-    id: system_status_led
-    name: "System Status LED"
-    red: out_led_r
-    green: out_led_g
-    blue: out_led_b
+**Use Case:** Advanced status visualization, production deployments
 
-# Define your RGB outputs
-output:
-  - platform: ledc
-    id: out_led_r
-    pin: GPIO4
-    channel: 0
-  - platform: ledc
-    id: out_led_g
-    pin: GPIO19
-    channel: 1
-  - platform: ledc
-    id: out_led_b
-    pin: GPIO18
+### 2. RGB Status LED Simple
+**Component Name:** `rgb_status_led_simple`
+
+A minimal component that works exactly like vanilla status_led:
+- **2 Status States**: Error, Warning only (like vanilla)
+- **Vanilla Compatibility**: Exact timing and behavior
+- **Manual RGB Control**: Full control when no status active
+- **Minimal Configuration**: Simple setup like vanilla status_led
+- **Lightweight**: Minimal memory and CPU usage
+
+**Use Case:** Basic status monitoring, learning, simple deployments
+
+## 🚀 Installation
+
+### Method 1: GitHub Installation (Recommended)
+
+Add both components from a single repository:
 
 ```yaml
 # Add the external components
 external_components:
-  - source: github://Bluscream/esphome-rgb-status-led@main
+  - source: github://Bluscream/esphome-status-led-rgb@main
     components: [rgb_status_led, rgb_status_led_simple]
 
 # Choose which component to use
@@ -113,13 +113,13 @@ light:
 # In your ESPHome configuration directory
 mkdir -p components
 cd components
-git clone https://github.com/Bluscream/esphome-rgb-status-led.git
+git clone https://github.com/Bluscream/esphome-status-led-rgb.git
 ```
 
 Then use local components:
 ```yaml
 external_components:
-  - source: components/esphome-rgb-status-led
+  - source: components/esphome-status-led-rgb
 ```
 
 ## 📋 Component Comparison
@@ -140,7 +140,7 @@ external_components:
 ### Full Version Example
 ```yaml
 external_components:
-  - source: github://Bluscream/esphome-rgb-status-led@main
+  - source: github://Bluscream/esphome-status-led-rgb@main
     components: [rgb_status_led]
 
 light:
@@ -173,7 +173,7 @@ light:
 ### Simple Version Example
 ```yaml
 external_components:
-  - source: github://Bluscream/esphome-rgb-status-led@main
+  - source: github://Bluscream/esphome-status-led-rgb@main
     components: [rgb_status_led_simple]
 
 light:
@@ -240,17 +240,18 @@ ota:
 ## 📁 Repository Structure
 
 ```
-esphome-rgb-status-led/
-├── rgb_status_led/
-│   ├── __init__.py                    # Full component configuration
-│   ├── rgb_status_led.cpp             # Full component implementation
-│   └── rgb_status_led.h               # Full component header
-├── rgb_status_led_simple/
-│   ├── __init__.py                    # Simple component configuration
-│   ├── rgb_status_led_simple.cpp       # Simple component implementation
-│   ├── rgb_status_led_simple.h         # Simple component header
-│   ├── README.md                       # Simple component docs
-│   └── example-simple.yaml            # Simple component example
+esphome-status-led-rgb/
+├── components/
+│   ├── rgb_status_led/
+│   │   ├── __init__.py                    # Full component configuration
+│   │   ├── rgb_status_led.cpp             # Full component implementation
+│   │   └── rgb_status_led.h               # Full component header
+│   └── rgb_status_led_simple/
+│       ├── __init__.py                    # Simple component configuration
+│       ├── rgb_status_led_simple.cpp       # Simple component implementation
+│       ├── rgb_status_led_simple.h         # Simple component header
+│       ├── README.md                       # Simple component docs
+│       └── example-simple.yaml            # Simple component example
 ├── README.md                           # This file
 ├── LICENSE                             # MIT License
 ├── example-event-driven.yaml          # Full component example
